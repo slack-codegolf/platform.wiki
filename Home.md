@@ -1,4 +1,4 @@
-## Search Techs
+## Techs
 
 - PaaS
   - [x] [heroku](https://dashboard.heroku.com/apps/slack-codegolf)
@@ -21,3 +21,13 @@
   - [ ] [SocketIO](https://devcenter.heroku.com/articles/node-websockets#option-2-socket-io)
 - [free CI](http://thinca.hatenablog.com/entry/20150112/1421054945)
   - [x] Travis CI
+
+## Redis
+
+To use heroku, not speed but efficiency.
+
+Firstly, 
+- User score: to get the hash every question & language by `qLangScores = hgetall(`${userName}:s`)`
+- Ranking: 
+  - each User: `rankIndex = zcount(q + lang, 1, '(' + score)`
+  - best5: `best5 = zrange(q + lang, 0, 4, 'WITHSCORES')`
